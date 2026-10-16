@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 
+from app.api.routes import users
+
 app = FastAPI(
     title="TeamFlow API",
     description="A Project and Task Management API for teams",
@@ -9,3 +11,6 @@ app = FastAPI(
 @app.get("/health")
 def get_health():
     return {"status": "healthy"}
+
+
+app.include_router(users.router)
