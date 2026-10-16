@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api.routes import users
+from app.api.routes import users, projects
 
 app = FastAPI(
     title="TeamFlow API",
@@ -14,3 +14,4 @@ def get_health():
 
 
 app.include_router(users.router)
+app.include_router(projects.router)
